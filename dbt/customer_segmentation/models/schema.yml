@@ -3,164 +3,394 @@ version: 2
 models:
   - name: bronze_customer
     columns:
-      - name: customer_id
-        data_tests:
+      - name: CIF
+        tests:
           - not_null
           - unique
+      - name: ten_khach_hang
+      - name: ma_phan_khuc
+      - name: phan_loai
+      - name: ngay_sinh
+      - name: tuoi
+      - name: nhom_tuoi
+      - name: ten_quan
+      - name: nghe_nghiep
+      - name: diem_rui_ro
+      - name: trang_thai
+      - name: _loaded_at
+
+  - name: bronze_customer_segment
+    columns:
+      - name: ma_phan_khuc
+        tests:
+          - not_null
+          - unique
+      - name: ten_phan_khuc
+      - name: ma_ten_phan_khuc
+      - name: loai_phan_lhuc
+      - name: _loaded_at
+
+  - name: bronze_department
+    columns:
+      - name: ma_phong_ban
+        tests:
+          - not_null
+          - unique
+      - name: ten_phong_ban
+      - name: _loaded_at
+
+  - name: bronze_deposit_account
+    columns:
+      - name: so_tai_khoan
+        tests:
+          - not_null
+          - unique
+      - name: CIF
+      - name: ma_san_pham
+      - name: ma_phong_ban
+      - name: ma_can_bo
+      - name: seri_so_tien_kiem
+      - name: loai_tien
+      - name: ngay_mo_tai_khoan
+      - name: ngay_dao_han
+      - name: ngay_dong_tai_khoan
+      - name: loai_ky_han
+      - name: ky_han
+      - name: lai_suat
+      - name: _loaded_at
+
+  - name: bronze_deposit_balance
+    columns:
+      - name: ngay
+        tests:
+          - not_null
+      - name: so_tai_khoan
+      - name: so_du_tien_gui_ngay_nguyen_te
+      - name: so_du_tien_gui_ngay_quy_doi
+      - name: so_du_tien_gui_bq_quy_quy_doi
+      - name: so_du_tien_gui_bq_nam_quy_doi
+      - name: _loaded_at
+
+  - name: bronze_loan_account
+    columns:
+      - name: so_tai_khoan
+        tests:
+          - not_null
+          - unique
+      - name: CIF
+      - name: ma_san_pham
+      - name: ma_phong_ban
+      - name: ma_can_bo
+      - name: loai_tien
+      - name: loai_ky_han
+      - name: lai_suat_thuc
+      - name: ngay_mo_tai_khoan
+      - name: ngay_dao_han
+      - name: ngay_giai_ngan_dau_tien
+      - name: ngay_giai_ngan_gan_nhat
+      - name: ngay_dong_tai_khoan
+      - name: _loaded_at
+
+  - name: bronze_loan_balance
+    columns:
+      - name: ngay
+        tests:
+          - not_null
+      - name: so_tai_khoan
+      - name: nhom_no
+      - name: du_no_ngay_nguyen_te
+      - name: du_no_ngay_quy_doi
+      - name: du_no_bq_quy_quy_doi
+      - name: du_no_bq_nam_quy_doi
+      - name: _loaded_at
+
+  - name: bronze_product
+    columns:
+      - name: ma_sp
+        tests:
+          - not_null
+          - unique
+      - name: ten_san_pham
+      - name: ten_viet_gom
+      - name: nhom_san_pham
+      - name: _loaded_at
+
+  - name: bronze_region
+    columns:
+      - name: ten_quan
+        tests:
+          - not_null
+          - unique
+      - name: dien_tich_km2
+      - name: dan_so
+      - name: mat_do
+      - name: lat
+      - name: long
+      - name: _loaded_at
+
+  - name: bronze_staff
+    columns:
+      - name: ma_can_bo
+        tests:
+          - not_null
+          - unique
+      - name: ten_can_bo
+      - name: ma_phong_ban
+      - name: phong_ban
+      - name: gioi_tinh
+      - name: chuc_vu
+      - name: _loaded_at
 
   - name: silver_customer
     columns:
       - name: customer_id
-        data_tests:
+        tests:
           - not_null
           - unique
+      - name: customer_name
+      - name: segment_id_source
+      - name: segment_id
+      - name: segment_name
+      - name: segment_type
+      - name: customer_type
+      - name: district_name
+      - name: date_of_birth
+      - name: age_years
+      - name: age_group
+      - name: occupation
+      - name: risk_score
+      - name: customer_status
 
-  - name: bronze_customer_segment
+  - name: silver_customer_segment
     columns:
       - name: segment_id
-        data_tests:
+        tests:
           - not_null
           - unique
+      - name: segment_name
+      - name: segment_code_name
+      - name: segment_type
 
-  - name: bronze_department
+  - name: silver_department
     columns:
       - name: department_id
-        data_tests:
+        tests:
           - not_null
           - unique
+      - name: department_name
 
-  - name: bronze_deposit_account
+  - name: silver_deposit_account
     columns:
       - name: account_number
-        data_tests:
+        tests:
           - not_null
           - unique
+      - name: customer_id
+      - name: product_id
+      - name: department_id
+      - name: staff_id
+      - name: passbook_serial_number
+      - name: currency_code
+      - name: account_open_date
+      - name: maturity_date
+      - name: account_close_date
+      - name: term_type
+      - name: term_months
+      - name: interest_rate
 
-  - name: bronze_loan_account
+  - name: silver_deposit_balance
+    columns:
+      - name: balance_date
+        tests:
+          - not_null
+      - name: account_number
+      - name: daily_balance_original_currency
+      - name: daily_balance_local_currency
+      - name: quarterly_average_balance_local_currency
+      - name: annual_average_balance_local_currency
+
+  - name: silver_loan_account
     columns:
       - name: account_number
-        data_tests:
+        tests:
           - not_null
           - unique
+      - name: customer_id
+      - name: product_id
+      - name: department_id
+      - name: staff_id
+      - name: currency_code
+      - name: term_type
+      - name: interest_rate
+      - name: account_open_date
+      - name: maturity_date
+      - name: first_disbursement_date
+      - name: latest_disbursement_date
+      - name: account_close_date
 
-  - name: bronze_product
+  - name: silver_loan_balance
+    columns:
+      - name: balance_date
+        tests:
+          - not_null
+      - name: account_number
+      - name: debt_group
+      - name: daily_balance_original_currency
+      - name: daily_balance_local_currency
+      - name: quarterly_average_balance_local_currency
+      - name: annual_average_balance_local_currency
+
+  - name: silver_product
     columns:
       - name: product_id
-        data_tests:
+        tests:
           - not_null
           - unique
+      - name: product_name
+      - name: product_short_name
+      - name: product_group
 
-  - name: bronze_region
+  - name: silver_region
     columns:
-      - name: district_name
-        data_tests:
+      - name: district_name_source
+        tests:
           - not_null
           - unique
+      - name: district_name
+      - name: area_sq_km
+      - name: population
+      - name: population_density_per_sq_km
+      - name: latitude
+      - name: longitude
 
-  - name: bronze_staff
+  - name: silver_staff
     columns:
       - name: staff_id
-        data_tests:
+        tests:
           - not_null
           - unique
+      - name: staff_name
+      - name: department_id
+      - name: department_name
+      - name: gender
+      - name: job_title
 
   - name: silver_account_metrics
     columns:
       - name: customer_id
-        data_tests:
+        tests:
           - not_null
           - unique
+      - name: num_active_accounts
+      - name: num_closed_accounts_90d
 
   - name: silver_deposit_metrics
     columns:
       - name: customer_id
-        data_tests:
+        tests:
           - not_null
           - unique
+      - name: current_deposit_balance
+      - name: avg_deposit_balance_90d
+      - name: avg_deposit_balance_365d
+      - name: num_deposit_accounts
 
   - name: silver_loan_metrics
     columns:
       - name: customer_id
-        data_tests:
+        tests:
           - not_null
           - unique
+      - name: current_loan_balance
+      - name: avg_loan_balance_90d
+      - name: avg_loan_balance_365d
+      - name: num_loan_accounts
+      - name: num_historical_loan_accounts
+      - name: worst_debt_group
+      - name: has_collateral_loan
 
   - name: silver_product_metrics
     columns:
       - name: customer_id
-        data_tests:
+        tests:
           - not_null
           - unique
+      - name: num_products
+      - name: num_product_group
 
   - name: silver_tenure_metrics
     columns:
       - name: customer_id
-        data_tests:
+        tests:
           - not_null
           - unique
+      - name: first_relationship_date
+      - name: relationship_tenure_days
 
   - name: silver_as_of_date
     columns:
       - name: as_of_date
-        data_tests:
+        tests:
           - not_null
           - unique
 
   - name: silver_fact_du_no_asof
     columns:
       - name: account_number
-        data_tests:
+        tests:
           - not_null
           - unique
+      - name: as_of_date
 
   - name: silver_fact_tien_gui_asof
     columns:
       - name: account_number
-        data_tests:
+        tests:
           - not_null
           - unique
+      - name: as_of_date
 
   - name: gold_customer_base
     columns:
       - name: customer_id
-        data_tests:
+        tests:
           - not_null
           - unique
 
   - name: gold_customer_sub_segments
     columns:
       - name: customer_id
-        data_tests:
+        tests:
           - not_null
           - unique
 
   - name: gold_customer_final_segmentation
     columns:
       - name: customer_id
-        data_tests:
+        tests:
           - not_null
           - unique
 
   - name: gold_customer_360
     columns:
       - name: customer_id
-        data_tests:
+        tests:
           - not_null
           - unique
 
   - name: gold_cross_sell_matrix
     columns:
       - name: product_a
-        data_tests:
+        tests:
           - not_null
       - name: product_b
-        data_tests:
+        tests:
           - not_null
 
 seeds:
   - name: product_mapping
     columns:
       - name: product_id
-        data_tests:
+        tests:
           - not_null
           - unique
