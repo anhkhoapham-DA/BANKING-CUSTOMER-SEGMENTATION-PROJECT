@@ -77,7 +77,7 @@ customer_segmentation/
 ## 📊 Dashboard Overview & Key Insights
 
 ### 0. dbt docs
-<img width="1848" height="627" alt="image" src="https://github.com/user-attachments/assets/627c5803-fab5-464c-82bd-d0795ddcf388" />
+<img width="1862" height="805" alt="image" src="https://github.com/user-attachments/assets/3fb6982a-a622-4190-b510-7ea9ba77f423" />
 
 ### 1. Data Model 
 <img width="1694" height="936" alt="Ảnh chụp màn hình 2026-10-19 160848" src="https://github.com/user-attachments/assets/ee9f6f88-7967-49f9-b74c-c73253a6ae7d" />
