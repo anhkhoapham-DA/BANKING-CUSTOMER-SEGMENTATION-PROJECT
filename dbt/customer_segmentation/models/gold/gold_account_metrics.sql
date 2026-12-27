@@ -17,7 +17,7 @@ WITH account_status_base AS (
 ),
 
 as_of AS (
-    SELECT as_of_date FROM {{ ref('silver_as_of_date') }}
+    SELECT as_of_date FROM {{ ref('gold_as_of_date') }}
 )
 
 SELECT

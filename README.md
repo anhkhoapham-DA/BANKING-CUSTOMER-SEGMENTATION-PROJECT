@@ -38,32 +38,33 @@ customer_segmentation/
 │   │   └── bronze_staff.sql       
 │   │
 │   ├── silver/                           # Data processing layer and customer-level business metrics
-│   │   ├── silver_account_metrics.sql
-│   │   ├── silver_as_of_date.sql
 │   │   ├── silver_customer.sql
 │   │   ├── silver_customer_segment.sql
 │   │   ├── silver_department.sql
 │   │   ├── silver_deposit_account.sql
 │   │   ├── silver_deposit_balance.sql
-│   │   ├── silver_deposit_metrics.sql
-│   │   ├── silver_fact_du_no_asof.sql
-│   │   ├── silver_fact_tien_gui_asof.sql
 │   │   ├── silver_loan_account.sql
 │   │   ├── silver_loan_balance.sql
-│   │   ├── silver_loan_metrics.sql
 │   │   ├── silver_product.sql
-│   │   ├── silver_product_metrics.sql
 │   │   ├── silver_region.sql
 │   │   ├── silver_staff.sql
-│   │   ├── silver_tenure_metrics.sql          
+│   │              
 │   │
 │   └── gold/                             # Segmentation and reporting tables for Power BI
+│       ├── gold_account_metrics.sql
+│       ├── gold_as_of_date.sql
+│       ├── gold_tenure_metrics.sql 
+│       ├── gold_product_metrics.sql
+│       ├── gold_deposit_metrics.sql
+│       ├── gold_fact_du_no_asof.sql
+│       ├── gold_fact_tien_gui_asof.sql
+│       ├── gold_loan_metrics.sql
 │       ├── gold_customer_base.sql                # One row per customer combining all Silver metrics
 │       ├── gold_customer_sub_segments.sql        # Value, relationship, life cycle, product, risk flags
 │       ├── gold_customer_final_segmentation.sql  # Combines 5 dimensions into 20 customer segments
 │       ├── gold_customer_360.sql                 # Customer-level table for the Customer 360 page
 │       └── gold_cross_sell_matrix.sql            # Product affinity matrix for cross-sell opportunities
-│
+│       
 ├── macros/
 │   └── translate_term_type.sql           # Reusable macro for term type labels
 ├── seeds/

@@ -37,11 +37,11 @@ WITH base AS (
         COALESCE(am.num_closed_accounts_90d, 0)  AS num_closed_accounts_90d
 
     FROM {{ ref('silver_customer') }} AS kh
-    LEFT JOIN {{ ref('silver_deposit_metrics') }} AS dm ON kh.customer_id = dm.customer_id
-    LEFT JOIN {{ ref('silver_loan_metrics') }}    AS lm ON kh.customer_id = lm.customer_id
-    LEFT JOIN {{ ref('silver_product_metrics') }} AS pm ON kh.customer_id = pm.customer_id
-    LEFT JOIN {{ ref('silver_tenure_metrics') }}  AS tm ON kh.customer_id = tm.customer_id
-    LEFT JOIN {{ ref('silver_account_metrics') }} AS am ON kh.customer_id = am.customer_id
+    LEFT JOIN {{ ref('gold_deposit_metrics') }} AS dm ON kh.customer_id = dm.customer_id
+    LEFT JOIN {{ ref('gold_loan_metrics') }}    AS lm ON kh.customer_id = lm.customer_id
+    LEFT JOIN {{ ref('gold_product_metrics') }} AS pm ON kh.customer_id = pm.customer_id
+    LEFT JOIN {{ ref('gold_tenure_metrics') }}  AS tm ON kh.customer_id = tm.customer_id
+    LEFT JOIN {{ ref('gold_account_metrics') }} AS am ON kh.customer_id = am.customer_id
 )
 
 SELECT

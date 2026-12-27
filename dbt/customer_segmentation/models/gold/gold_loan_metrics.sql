@@ -11,7 +11,7 @@ WITH loan_metrics AS (
         COUNT(DISTINCT loan_account.account_number) AS num_historical_loan_accounts,
         MAX(COALESCE(balance.debt_group, 0)) AS worst_debt_group
     FROM {{ ref('silver_loan_account') }} AS loan_account
-    LEFT JOIN {{ ref('silver_fact_du_no_asof') }} AS balance
+    LEFT JOIN {{ ref('gold_fact_du_no_asof') }} AS balance
         ON loan_account.account_number = balance.account_number
     GROUP BY loan_account.customer_id
 ),
@@ -24,7 +24,7 @@ collateral_check AS (
             ELSE 0
         END) AS has_collateral_loan
     FROM {{ ref('silver_loan_account') }} AS loan_account
-    INNER JOIN {{ ref('silver_fact_du_no_asof') }} AS balance
+    INNER JOIN {{ ref('gold_fact_du_no_asof') }} AS balance
         ON loan_account.account_number = balance.account_number
     GROUP BY loan_account.customer_id
 )
