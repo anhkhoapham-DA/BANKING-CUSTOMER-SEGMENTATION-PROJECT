@@ -37,7 +37,7 @@ customer_segmentation/
 │   │   ├── bronze_region.sql
 │   │   └── bronze_staff.sql       
 │   │
-│   ├── silver/                           # Data processing layer and customer-level business metrics
+│   ├── silver/                           # Data processing layer 
 │   │   ├── silver_customer.sql
 │   │   ├── silver_customer_segment.sql
 │   │   ├── silver_department.sql
@@ -50,7 +50,7 @@ customer_segmentation/
 │   │   ├── silver_staff.sql
 │   │              
 │   │
-│   └── gold/                             # Segmentation and reporting tables for Power BI
+│   └── gold/                             # Building business metrics, segmentation and reporting tables for Power BI
 │       ├── gold_account_metrics.sql
 │       ├── gold_as_of_date.sql
 │       ├── gold_tenure_metrics.sql 
@@ -59,7 +59,7 @@ customer_segmentation/
 │       ├── gold_fact_du_no_asof.sql
 │       ├── gold_fact_tien_gui_asof.sql
 │       ├── gold_loan_metrics.sql
-│       ├── gold_customer_base.sql                # One row per customer combining all Silver metrics
+│       ├── gold_customer_base.sql                # One row per customer combining all gold metrics
 │       ├── gold_customer_sub_segments.sql        # Value, relationship, life cycle, product, risk flags
 │       ├── gold_customer_final_segmentation.sql  # Combines 5 dimensions into 20 customer segments
 │       ├── gold_customer_360.sql                 # Customer-level table for the Customer 360 page
