@@ -1,8 +1,13 @@
 {{ config(materialized='view') }}
 
 SELECT
-    deposit_balance.*,
+    b.balance_date,
+    b.account_number,
+    b.daily_balance_original_currency,
+    b.daily_balance_local_currency,
+    b.quarterly_average_balance_local_currency,
+    b.annual_average_balance_local_currency,
     ao.as_of_date
-FROM {{ ref('silver_deposit_balance') }} AS deposit_balance
+FROM {{ ref('silver_deposit_balance') }} AS b
 CROSS JOIN {{ ref('gold_as_of_date') }} AS ao
-WHERE deposit_balance.balance_date = ao.as_of_date
+WHERE b.balance_date = ao.as_of_date
