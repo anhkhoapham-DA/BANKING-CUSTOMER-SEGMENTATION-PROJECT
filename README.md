@@ -59,6 +59,9 @@ customer_segmentation/
 │       ├── gold_fact_du_no_asof.sql
 │       ├── gold_fact_tien_gui_asof.sql
 │       ├── gold_loan_metrics.sql
+│       ├── gold_customer_product.sql
+│       ├── gold_customer_staff.sql
+│       ├── gold_customer_department.sql
 │       ├── gold_customer_base.sql                # One row per customer combining all gold metrics
 │       ├── gold_customer_sub_segments.sql        # Value, relationship, life cycle, product, risk flags
 │       ├── gold_customer_final_segmentation.sql  # Combines 5 dimensions into 20 customer segments
@@ -77,7 +80,7 @@ customer_segmentation/
 ## 📊 Dashboard Overview & Key Insights
 
 ### 0. dbt docs
-<img width="1862" height="805" alt="image" src="https://github.com/user-attachments/assets/3fb6982a-a622-4190-b510-7ea9ba77f423" />
+<img width="1860" height="803" alt="image" src="https://github.com/user-attachments/assets/25759a70-f678-4be1-b23a-96b089d4f385" />
 
 ### 1. Data Model 
 <img width="1694" height="936" alt="Ảnh chụp màn hình 2026-10-19 160848" src="https://github.com/user-attachments/assets/ee9f6f88-7967-49f9-b74c-c73253a6ae7d" />
@@ -99,7 +102,7 @@ A full 360° view of a single selected customer (searchable by CIF & Name) desig
 * **Key Features:** Customer demographics, RM details, balance/trend gauges, and an account-level breakdown table.
 * **💡 Snapshot Insight:** The dynamic Radar Chart and Trend Ratios quickly profile users. For example, CIF 3000001721 is immediately identifiable as a high-value "Deposit-Leaning Customer" (Diamond Plus) with a healthy Deposit Trend Ratio (1.17), providing the RM with clear context before engagement.
 
-<img width="1442" height="808" alt="image" src="https://github.com/user-attachments/assets/1c2cc224-5557-4fd2-9046-4234667d44b5" />
+<img width="1441" height="808" alt="image" src="https://github.com/user-attachments/assets/9f796d7c-fbee-4f15-8f25-191274a575b9" />
 
 ### 5. Customer Risk Management
 Monitoring and analysis of at-risk customers to support credit risk departments.
