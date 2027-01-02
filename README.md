@@ -99,8 +99,9 @@ Portfolio-level overview of the entire customer base tracking total customers, b
 
 ### 4. Customer Individual Profile
 A full 360° view of a single selected customer (searchable by CIF & Name) designed for Relationship Managers.
-* **Key Features:** Customer demographics, RM details, balance/trend gauges, and an account-level breakdown table.
-* **💡 Snapshot Insight:** The dynamic Radar Chart and Trend Ratios quickly profile users. For example, CIF 3000001721 is immediately identifiable as a high-value "Deposit-Leaning Customer" (Diamond Plus) with a healthy Deposit Trend Ratio (1.17), providing the RM with clear context before engagement.
+
+* **Key Features:** Customer demographics, Relationship Manager details, relationship value and risk indicators, quarterly deposit and loan trends, balance comparison against quarterly averages, trend ratio gauges, and an account-level breakdown table.
+* **💡 Snapshot Insight:** The dynamic Radar Chart and Trend Ratios provide an overview of customer relationships. For example, CIF 3000001721 (Ngô Thị Hà) is identified as a **Deposit-Leaning Customer** in the **Diamond Plus** segment, with a relationship value of **8.55bn**. The customer has a deposit balance of **5.72bn** compared to a loan balance of **2.83bn**, with Deposit and Loan Trend Ratios of **0.86** and **0.92**, respectively.
 
 <img width="1441" height="808" alt="image" src="https://github.com/user-attachments/assets/9f796d7c-fbee-4f15-8f25-191274a575b9" />
 
